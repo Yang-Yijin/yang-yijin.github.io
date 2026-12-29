@@ -1,0 +1,122 @@
+@font-face {
+  font-family: 'Unbounded Variable';
+  src: url('@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Sans Variable';
+  src: url('@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --ground: #0d0f11;
+  --graphite: #41474e;
+  --silver: #c9ced3;
+  --white: #f4f6f7;
+}
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--silver);
+  font: 17px/1.6 'Instrument Sans Variable', system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+/* A dark sky with silver light rising from the lower edge. */
+.stage {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(120% 62% at 50% 112%, #7d858d 0%, var(--graphite) 28%, transparent 72%),
+    linear-gradient(#0a0c0e, #181b1f);
+}
+main { position: relative; pointer-events: none; }
+main a, .copy p, .copy h2, .copy h3 { pointer-events: auto; }
+
+header {
+  position: fixed;
+  z-index: 1;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(4px, 1.5vw, 20px);
+  padding: 10px max(calc(6vw - 12px), 8px) 24px;
+  background: linear-gradient(#0a0c0e 35%, transparent);
+}
+header a { padding: 9px 12px; color: var(--silver); font-size: 16px; text-decoration: none; }
+header a:hover { color: var(--white); }
+
+/* Equal spacing keeps each text block in step with its shape. */
+section {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-inline: max(6vw, 20px);
+}
+.hero {
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: clamp(32px, 7svh, 72px);
+  text-align: center;
+}
+.hero p { margin: 0; color: var(--white); font-size: clamp(18px, 1.5vw, 22px); }
+.hero .hint { margin-top: 6px; color: #d5d9dd; font-size: 16px; }
+section + section { margin-top: 60svh; }
+
+.copy { width: 100%; max-width: 29rem; }
+h1, h2 {
+  margin: 0;
+  color: var(--white);
+  font-family: 'Unbounded Variable', 'Arial Black', sans-serif;
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h1 { margin-bottom: auto; padding-top: 30svh; font-size: clamp(40px, 9vw, 120px); }
+h2 { margin-bottom: 18px; font-size: clamp(28px, 3.1vw, 44px); }
+.copy p { margin: 0; }
+h3 { margin: 0; color: var(--white); font-size: 19px; font-weight: 600; line-height: 1.35; }
+article + article { margin-top: 26px; }
+.copy .meta { display: flex; flex-wrap: wrap; gap: 0 16px; color: #a3abb2; font-size: 16px; }
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+nav a, nav span {
+  min-height: 46px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 99px;
+  background: linear-gradient(#f4f6f7, #aeb5bb 55%, #d3d7db);
+  color: #14171a;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+nav a:hover { background: var(--white); }
+nav span { background: var(--graphite); color: var(--white); }
+:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
+
+@media (max-width: 759px) {
+  header { justify-content: center; }
+  /* Text starts below the shape and stays readable when it scrolls over it. */
+  section:not(.hero) { align-items: flex-end; padding: 50svh 0 0; }
+  .copy {
+    max-width: none;
+    padding: 44px 20px 9svh;
+    background: linear-gradient(transparent, rgb(19 22 25 / 0.88) 70px calc(100% - 9svh), transparent);
+  }
+}
