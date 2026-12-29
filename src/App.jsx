@@ -29,6 +29,35 @@ function shapeAt(y, tops, bottoms) {
   return tops.length - 1
 }
 
+// A swipeable strip of screenshots; each one opens full size.
+function Shots({ images, caption }) {
+  const dialog = useRef()
+  const [open, setOpen] = useState(images[0])
+  return (
+    <figure>
+      <div className="shots">
+        {images.map((m) => (
+          <button
+            key={m.src}
+            aria-label={`Enlarge: ${m.alt}`}
+            onClick={() => {
+              setOpen(m)
+              dialog.current.showModal()
+            }}
+          >
+            <img src={m.src} alt={m.alt} width="1600" height="900" />
+          </button>
+        ))}
+      </div>
+      {caption && <figcaption>{caption}</figcaption>}
+      <dialog ref={dialog} onClick={() => dialog.current.close()}>
+        <img src={open.src} alt={open.alt} />
+        <button>Close</button>
+      </dialog>
+    </figure>
+  )
+}
+
 export default function App() {
   const progress = useRef(0)
   const invalidate = useRef(() => {})
@@ -83,6 +112,7 @@ export default function App() {
       <header>
         <a href="#education">Education</a>
         <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
         {hasCv && <a href={cvFile} target="_blank" rel="noreferrer">CV</a>}
       </header>
@@ -100,8 +130,9 @@ export default function App() {
               {s.items?.map((t) => (
                 <article key={t.what + t.where}>
                   <h3>{t.what}</h3>
-                  <p className="meta">{t.where}<span>{t.when}</span></p>
+                  <p className="meta">{t.where}{t.when && <span>{t.when}</span>}</p>
                   {t.body && <p>{t.body}</p>}
+                  {t.images && <Shots images={t.images} caption={t.caption} />}
                 </article>
               ))}
               {s.id === 'contact' && (

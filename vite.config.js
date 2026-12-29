@@ -10,7 +10,7 @@ const previewMeta = {
     html.replace(
       '</title>',
       `</title>
-    <meta name="claude:search" content="Personal website of Yijin Yang, a full stack developer, with education, experience and contact details. Thousands of silver points on graphite form the name, scatter around the cursor, and turn into a chair, a double helix, a robot arm and a galaxy as you scroll. An interactive 3D particle portfolio page." />`,
+    <meta name="claude:search" content="Personal website of Yijin Yang, a full stack developer, with education, experience, projects and contact details. Thousands of silver points on graphite form the name, scatter around the cursor, and turn into a chair, a double helix, a robot arm, a project board and a galaxy as you scroll. An interactive 3D particle portfolio page." />`,
     ),
 }
 

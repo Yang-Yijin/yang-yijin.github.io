@@ -1,4 +1,7 @@
 // Everything you are likely to edit lives here.
+import assistant from './assets/offertrail-assistant.jpg'
+import overview from './assets/offertrail-overview.jpg'
+
 export const name = ['YIJIN', 'YANG'] // drawn in points; two lines on phones
 
 export const hero = 'Full stack developer in Ontario, Canada.'
@@ -12,7 +15,7 @@ export const contact = [
   { label: 'GitHub', url: 'https://github.com/Yang-Yijin' },
 ]
 
-// One section per shape, in this order: chair, helix, robot arm, galaxy.
+// One section per shape, in this order: chair, helix, robot arm, board, galaxy.
 export const sections = [
   {
     id: 'about',
@@ -27,7 +30,6 @@ export const sections = [
         what: 'Master of Engineering, Systems and Technology',
         where: 'McMaster University, Hamilton',
         when: 'Sep 2024 – Dec 2026',
-        body: 'Graduate project: detecting cancer from liquid biopsy samples with machine learning.',
       },
       {
         what: 'Bachelor of Engineering, Computer Science and Technology',
@@ -51,6 +53,27 @@ export const sections = [
         where: 'Tencent Cloud, Beijing',
         when: 'Jul 2023 – Oct 2023',
         body: 'Made Python services over 50% faster through SQL tuning and asynchronous execution.',
+      },
+    ],
+  },
+  {
+    id: 'projects',
+    title: 'Projects',
+    items: [
+      {
+        what: 'OfferTrail',
+        where: 'AI job application tracker',
+        body: 'Sorts application emails, tracks every stage, and answers questions with sources. React, TypeScript, FastAPI, PostgreSQL, LangGraph.',
+        images: [
+          { src: overview, alt: 'OfferTrail overview page with application counts and a list of applications' },
+          { src: assistant, alt: 'OfferTrail assistant page with suggested questions and a message box' },
+        ],
+        caption: 'Demo with fictional data. Select an image to enlarge it.',
+      },
+      {
+        what: 'Liquid biopsy cancer detection',
+        where: 'Graduate project, McMaster',
+        body: 'A pipeline that classifies 916 liquid biopsy samples. Python, PyTorch, scikit-learn.',
       },
     ],
   },

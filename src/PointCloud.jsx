@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import gsap from 'gsap'
-import { armShape, chairShape, galaxyShape, helixShape, textShape } from './shapes'
+import { armShape, boardShape, chairShape, galaxyShape, helixShape, textShape } from './shapes'
 import { fragment, vertex } from './shaders'
 import { name } from './content'
 
@@ -21,7 +21,8 @@ export default function PointCloud({ count, progress, reduced }) {
     attr('p1', chairShape(count), 3)
     attr('p2', helixShape(count), 3)
     attr('p3', armShape(count), 3)
-    attr('p4', galaxyShape(count), 3)
+    attr('p4', boardShape(count), 3)
+    attr('p5', galaxyShape(count), 3)
     attr('seed', seed, 1)
     return g
   }, [count, narrow])
@@ -35,8 +36,8 @@ export default function PointCloud({ count, progress, reduced }) {
       uSize: { value: 30 },
       uForce: { value: 0 },
       uMouse: { value: new THREE.Vector3(99, 99, 0) },
-      uOffset: { value: [0, 1, 2, 3, 4].map(() => new THREE.Vector3()) },
-      uScale: { value: [1, 1, 1, 1, 1] },
+      uOffset: { value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector3()) },
+      uScale: { value: [1, 1, 1, 1, 1, 1] },
     }),
     [reduced],
   )
@@ -53,8 +54,9 @@ export default function PointCloud({ count, progress, reduced }) {
     u.uOffset.value[1].set(x, y, 0)
     u.uOffset.value[2].set(x, y, 0)
     u.uOffset.value[3].set(x * 1.05, y, 0)
-    u.uOffset.value[4].set(x * 0.9, y, 0)
-    u.uScale.value = [w * (narrow ? 0.84 : 0.86), s, s * 0.88, s * 0.88, s * 0.74]
+    u.uOffset.value[4].set(x, y, 0)
+    u.uOffset.value[5].set(x * 0.9, y, 0)
+    u.uScale.value = [w * (narrow ? 0.84 : 0.86), s, s * 0.88, s * 0.88, s * (narrow ? 0.95 : 0.76), s * 0.74]
     u.uSize.value = size.height * Math.min(devicePixelRatio, 2) * (narrow ? 0.034 : 0.036)
     invalidate()
   }, [viewport, size, narrow, invalidate])

@@ -137,3 +137,36 @@ export function armShape(n) {
   }
   return out
 }
+
+// A project board: a frame, three columns of cards, and one card being moved.
+export function boardShape(n) {
+  // cx, cy, z, width, height, tilt, share of points inside the outline
+  const rects = [
+    [0, 0, -0.08, 2.5, 1.8, 0, 0.12],
+    ...[-0.8, 0, 0.8].map((x) => [x, 0.72, 0, 0.62, 0.1, 0, 1]),
+    ...[[-0.8, 0.42], [-0.8, 0.02], [-0.8, -0.38], [0, 0.42], [0, 0.02], [0.8, 0.42]].map(([x, y]) => [
+      x, y, 0.04, 0.68, 0.33, 0, 0.62,
+    ]),
+    [0.5, -0.36, 0.5, 0.72, 0.36, 0.16, 0.7],
+  ].map((r) => ({ r, weight: (r[3] + r[4]) * 0.28 + r[3] * r[4] * r[6] }))
+  const total = rects.reduce((t, q) => t + q.weight, 0)
+  const out = new Float32Array(n * 3)
+  for (let i = 0; i < n; i++) {
+    let q = Math.random() * total
+    const { r, weight } = rects.find((m) => (q -= m.weight) <= 0) ?? rects[0]
+    const [cx, cy, z, w, h, tilt, fill] = r
+    let u = rnd(0.5)
+    let v = rnd(0.5)
+    if (Math.random() * weight > w * h * fill) {
+      // On the outline.
+      if (Math.random() * (w + h) < w) v = Math.sign(v) * 0.5
+      else u = Math.sign(u) * 0.5
+    }
+    const x = u * w
+    const y = v * h
+    out[i * 3] = cx + x * Math.cos(tilt) - y * Math.sin(tilt) + rnd(0.006)
+    out[i * 3 + 1] = cy + x * Math.sin(tilt) + y * Math.cos(tilt) + rnd(0.006)
+    out[i * 3 + 2] = z + rnd(0.02)
+  }
+  return out
+}

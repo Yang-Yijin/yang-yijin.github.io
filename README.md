@@ -1,33 +1,32 @@
-# 个人网站
+# Yijin Yang
 
-React + Three.js + GSAP，用 Vite 打包，部署在 GitHub Pages。
+My personal website: [yang-yijin.github.io](https://yang-yijin.github.io)
 
-## 本地运行
+42,000 points form my name, scatter around the cursor, and turn into a chair, a double helix, a robot arm, a project board and a galaxy as you scroll. Phones get 16,000 points, and visitors who prefer reduced motion get a still version.
 
-需要 Node.js 22。
+Built with React, Three.js (React Three Fiber), GSAP and Vite.
 
-    npm install
-    npm run dev
+## Run locally
 
-## 改哪里
+Requires Node.js 22.
 
-| 想改什么 | 文件 |
+```bash
+npm install
+npm run dev
+```
+
+## Where things are
+
+| What | File |
 |---|---|
-| CV | 把 PDF 存成 `public/cv.pdf`，按钮会自动出现 |
-| 名字、经历、联系方式 | `src/content.js` |
-| 页面配色、排版 | `src/style.css` |
-| 粒子颜色、高光、鼠标效果 | `src/shaders.js` |
-| 粒子组成的形状 | `src/shapes.js` |
-| 粒子数量 | `src/App.jsx` 里的 `count` |
+| Name, text and links | `src/content.js` |
+| CV | `public/cv.pdf` |
+| Page colors and layout | `src/style.css` |
+| Point colors, highlights and cursor effect | `src/shaders.js` |
+| Project screenshots | `src/assets` |
+| Shapes | `src/shapes.js` |
+| Number of points | `count` in `src/App.jsx` |
 
-## 部署
+## Deployment
 
-1. 在 GitHub 新建公开仓库 `yang-yijin.github.io`。
-2. 仓库 Settings → Pages → Source 选 **GitHub Actions**。
-3. 推送到 `main`，之后每次推送都会自动更新。
-
-        git init -b main
-        git add .
-        git commit -m "First version"
-        git remote add origin https://github.com/Yang-Yijin/yang-yijin.github.io.git
-        git push -u origin main
+Every push to `main` builds the site and deploys it to GitHub Pages with GitHub Actions.

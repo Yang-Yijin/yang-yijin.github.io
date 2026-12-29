@@ -1,10 +1,10 @@
 export const vertex = /* glsl */ `
-attribute vec3 p1, p2, p3, p4;
+attribute vec3 p1, p2, p3, p4, p5;
 attribute float seed;
 uniform float uTime, uProgress, uIntro, uSize, uForce;
 uniform vec3 uMouse;
-uniform vec3 uOffset[5];
-uniform float uScale[5];
+uniform vec3 uOffset[6];
+uniform float uScale[6];
 varying float vLight;
 varying float vAlpha;
 
@@ -36,11 +36,17 @@ vec3 place(int i) {
     p.yz = rot(-0.2) * p.yz;
     return p * uScale[3] + uOffset[3];
   }
-  vec3 p = p4;
+  if (i == 4) {
+    vec3 p = p4;
+    p.xz = rot(sin(uTime * 0.35) * 0.4 - 0.45) * p.xz;
+    p.yz = rot(-0.18) * p.yz;
+    return p * uScale[4] + uOffset[4];
+  }
+  vec3 p = p5;
   p.xz = rot(uTime * 0.12) * p.xz;
   p.yz = rot(-0.85) * p.yz;
   p.xy = rot(0.25) * p.xy;
-  return p * uScale[4] + uOffset[4];
+  return p * uScale[5] + uOffset[5];
 }
 
 vec3 swirl(vec3 p, float t) {
@@ -52,7 +58,7 @@ vec3 swirl(vec3 p, float t) {
 }
 
 void main() {
-  float pr = clamp(uProgress, 0.0, 3.9999);
+  float pr = clamp(uProgress, 0.0, 4.9999);
   int i = int(floor(pr));
   float f = fract(pr);
   // Points leave at different times, so shapes pour into each other.

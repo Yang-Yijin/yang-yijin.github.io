@@ -93,6 +93,17 @@ article + article { margin-top: 26px; }
   clip-path: inset(50%);
 }
 
+figure { margin: 14px 0 0; }
+figcaption { margin-top: 6px; color: #a3abb2; font-size: 14px; }
+.shots { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; pointer-events: auto; }
+.shots button { flex: 0 0 84%; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: none; scroll-snap-align: start; cursor: zoom-in; }
+.shots button:focus-visible { outline-offset: -3px; }
+.shots img { display: block; width: 100%; height: auto; }
+dialog { max-width: none; max-height: none; padding: 0; border: 0; background: none; text-align: center; pointer-events: auto; }
+dialog::backdrop { background: rgb(5 6 7 / 0.88); }
+dialog img { display: block; width: auto; height: auto; max-width: 94vw; max-height: 82vh; border-radius: 10px; }
+dialog button { min-height: 46px; margin-top: 14px; padding: 8px 26px; border: 0; border-radius: 99px; background: var(--silver); color: #14171a; font: inherit; font-weight: 600; cursor: pointer; }
+
 nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 nav a, nav span {
   min-height: 46px;
@@ -111,7 +122,8 @@ nav span { background: var(--graphite); color: var(--white); }
 :focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
 
 @media (max-width: 759px) {
-  header { justify-content: center; }
+  header { justify-content: center; gap: 0; }
+  header a { padding-inline: 9px; font-size: 15px; }
   /* Text starts below the shape and stays readable when it scrolls over it. */
   section:not(.hero) { align-items: flex-end; padding: 50svh 0 0; }
   .copy {
